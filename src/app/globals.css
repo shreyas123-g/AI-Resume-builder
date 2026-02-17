@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --accent: hsl(168, 60%, 40%);
 }
 
 @theme inline {
@@ -23,4 +24,130 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Accent utilities */
+.accent-text { color: var(--accent); }
+.accent-bg { background-color: var(--accent); }
+.accent-border { border-color: var(--accent) !important; }
+.accent-ring { box-shadow: 0 0 0 3px rgba(0,0,0,0); }
+
+/* Print Styles */
+@media print {
+  /* Reset background and colors for print */
+  body,
+  html {
+    background: white;
+    color: black;
+  }
+
+  /* Hide navigation and UI elements */
+  nav,
+  .no-print,
+  [data-no-print],
+  .print-hidden {
+    display: none !important;
+  }
+
+  /* Page setup */
+  @page {
+    margin: 0.5in;
+    size: letter;
+  }
+
+  /* Prevent page breaks within content */
+  .resume-section,
+  .experience-item,
+  .project-item,
+  .education-item,
+  h2 {
+    page-break-inside: avoid;
+  }
+
+  /* Ensure page breaks don't split key content */
+  .resume-section {
+    break-inside: avoid;
+  }
+
+  /* Ensure consistent spacing */
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Remove borders and shadows */
+  .shadow-sm,
+  border {
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Clean margins for sections */
+  .resume-section:not(:last-child) {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Background colors for print */
+  .bg-slate-50,
+  .bg-white {
+    background-color: white !important;
+  }
+
+  /* Text colors - keep black only */
+  .text-slate-900 {
+    color: black !important;
+  }
+
+  .text-slate-600,
+  .text-slate-700 {
+    color: #333 !important;
+  }
+
+  /* Remove all colored badges/accents */
+  .bg-green-50,
+  .bg-blue-50,
+  .bg-amber-50,
+  .bg-red-50,
+  .text-green-700,
+  .text-blue-700,
+  .text-amber-700,
+  .text-red-700 {
+    background-color: white !important;
+    color: black !important;
+  }
+
+  /* Header sizing */
+  h1 {
+    font-size: 24pt;
+    margin-bottom: 0.25rem;
+  }
+
+  h2 {
+    font-size: 12pt;
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+  }
+
+  /* List styling */
+  ul,
+  ol {
+    margin-left: 1.5rem;
+  }
+
+  li {
+    margin-bottom: 0.25rem;
+  }
+
+  /* Link handling */
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+
+  /* Prevent widows and orphans */
+  h1 + * {
+    page-break-before: avoid;
+  }
 }
